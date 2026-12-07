@@ -10,7 +10,7 @@ packages = [{include = "admet_predictor", from = "src"}]
 python = "^3.11"
 torch = {version = "2.4.1", source = "pytorch-cu121"}
 torch-geometric = "2.6.1"
-rdkit = "2024.09.5"
+rdkit = "2024.9.6"
 pytdc = "0.4.1"
 transformers = "4.44.2"
 pytorch-lightning = "2.4.0"
