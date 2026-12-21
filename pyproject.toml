@@ -15,7 +15,7 @@ pytdc = "0.4.1"
 transformers = "4.44.2"
 pytorch-lightning = "2.4.0"
 mlflow = "2.16.2"
-fastapi = "0.115.4"
+fastapi = "0.168.3"
 uvicorn = {version = "0.32.0", extras = ["standard"]}
 pydantic = "2.9.2"
 redis = {version = "5.2.0", extras = ["asyncio"]}
