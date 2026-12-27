@@ -13,7 +13,7 @@ dependencies = [
     "torch==2.4.1",
     "torch-geometric==2.6.1",
     "rdkit==2024.9.5",
-    "pytdc==0.4.1",
+    "pytdc==0.4.17",
     "transformers==4.44.2",
     "pytorch-lightning==2.4.0",
     "mlflow==2.16.2",
@@ -49,6 +49,9 @@ required-environments = [
     "sys_platform == 'linux' and platform_machine == 'x86_64'",
     "sys_platform == 'win32' and platform_machine == 'AMD64'",
     "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+override-dependencies = [
+    "rdkit==2024.9.5",
 ]
 
 [tool.uv.sources]
