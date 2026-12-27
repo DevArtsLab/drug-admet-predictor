@@ -4,12 +4,7 @@ PYTHON = .venv/bin/python
 PY_ENV = PYTHONPATH=src
 
 install:
-	python3.11 -m venv .venv
-	.venv/bin/pip install --upgrade pip --trusted-host pypi.org --trusted-host files.pythonhosted.org
-	.venv/bin/pip install torch torchvision torch-geometric rdkit transformers pytorch-lightning mlflow \
-		scikit-learn pandas fastapi "uvicorn[standard]" pydantic "redis[asyncio]" celery \
-		faiss-cpu captum httpx pytest pytest-asyncio PyTDC molvs pyyaml scipy \
-		--trusted-host pypi.org --trusted-host files.pythonhosted.org --retries 5
+	uv sync --locked
 
 download-data:
 	$(PY_ENV) $(PYTHON) scripts/download_data.py --output-dir data/raw
