@@ -13,24 +13,11 @@ Multi-task ADMET (Absorption, Distribution, Metabolism, Excretion, Toxicity) pre
 
 ## Installation
 
-### Using Poetry (Recommended)
+### Using uv (Recommended)
 
 ```bash
-# Install dependencies
-poetry install
-
-# Or with pip
-pip install -r requirements.txt
-```
-
-### Manual Installation
-
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-pip install torch torchvision torch-geometric rdkit transformers pytorch-lightning mlflow \
-    scikit-learn pandas fastapi "uvicorn[standard]" pydantic "redis[asyncio]" celery \
-    faiss-cpu captum httpx pytest pytest-asyncio PyTDC molvs pyyaml scipy
+# Install dependencies (creates .venv, requires Python 3.11)
+uv sync --locked
 ```
 
 ## Quick Start
@@ -38,8 +25,8 @@ pip install torch torchvision torch-geometric rdkit transformers pytorch-lightni
 ### Running the API Server
 
 ```bash
-# Using Poetry
-poetry run uvicorn admet_predictor.api.main:app --host 0.0.0.0 --port 8000 --reload
+# Using uv
+uv run uvicorn admet_predictor.api.main:app --host 0.0.0.0 --port 8000 --reload
 
 # Or using the Makefile
 make serve
@@ -121,8 +108,8 @@ The model predicts the following ADMET endpoints:
 ### Running Tests
 
 ```bash
-# Using Poetry
-poetry run pytest tests/ -v
+# Using uv
+uv run pytest tests/ -v
 
 # Or using the Makefile
 make test
@@ -132,13 +119,13 @@ make test
 
 ```bash
 # Format code
-poetry run black src/ tests/
+uv run black src/ tests/
 
 # Lint code
-poetry run ruff check src/ tests/
+uv run ruff check src/ tests/
 
 # Type checking
-poetry run mypy src/
+uv run mypy src/
 ```
 
 ## Configuration

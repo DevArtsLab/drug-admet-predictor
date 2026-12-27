@@ -66,6 +66,12 @@ def mock_predictor(task_configs):
     predictor.model_version = "test-v0.1"
     predictor.task_configs = task_configs
     predictor.task_names = [tc["name"] for tc in task_configs]
+    predictor.model.hparams = {
+        "model_config": {
+            "hidden_dim": 256,
+            "chemberta_model": "seyonec/ChemBERTa-zinc-base-v1",
+        }
+    }
 
     def _predict(smiles, tasks=None, return_uncertainty=True, return_domain=True, **kw):
         from admet_predictor.data.standardize import standardize_smiles

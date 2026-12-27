@@ -1,15 +1,10 @@
-.PHONY: install download-data preprocess train test lint serve
+.PHONY: install download-data preprocess train check test validate serve
 
 PYTHON = .venv/bin/python
 PY_ENV = PYTHONPATH=src
 
 install:
-	python3.11 -m venv .venv
-	.venv/bin/pip install --upgrade pip --trusted-host pypi.org --trusted-host files.pythonhosted.org
-	.venv/bin/pip install torch torchvision torch-geometric rdkit transformers pytorch-lightning mlflow \
-		scikit-learn pandas fastapi "uvicorn[standard]" pydantic "redis[asyncio]" celery \
-		faiss-cpu captum httpx pytest pytest-asyncio PyTDC molvs pyyaml scipy \
-		--trusted-host pypi.org --trusted-host files.pythonhosted.org --retries 5
+	uv sync --locked
 
 download-data:
 	$(PY_ENV) $(PYTHON) scripts/download_data.py --output-dir data/raw
@@ -23,8 +18,14 @@ train:
 		--data-dir data/processed \
 		--output-dir outputs/
 
+check:
+	$(PY_ENV) .venv/bin/ruff check .
+	$(PY_ENV) .venv/bin/mypy src
+
 test:
 	$(PY_ENV) .venv/bin/pytest tests/ -v --tb=short
+
+validate: check test
 
 serve:
 	$(PY_ENV) .venv/bin/uvicorn admet_predictor.api.main:app --host 0.0.0.0 --port 8000 --reload
