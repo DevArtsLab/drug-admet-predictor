@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import math
 from pathlib import Path
 from typing import Callable, Optional
 
@@ -82,7 +83,7 @@ class ADMETDataset(InMemoryDataset):
                     task_labels = self.labels[task_name]
                     if idx < len(task_labels):
                         val = task_labels[idx]
-                        if val is not None and val == val:  # not NaN
+                        if val is not None and not math.isnan(float(val)):
                             y[task_idx] = float(val)
                             task_mask[task_idx] = True
 
