@@ -27,7 +27,7 @@ class ADMETDataset(InMemoryDataset):
     task_configs:
         List of task config dicts (from admet_tasks.yaml).
     root:
-        Root directory for caching processed data.
+        Root directory for caching processed data. Defaults to a user-owned cache directory.
     transform, pre_transform, pre_filter:
         Standard PyG transform arguments.
     """
@@ -37,7 +37,7 @@ class ADMETDataset(InMemoryDataset):
         smiles_list: list[str],
         labels: dict[str, list],
         task_configs: list[dict],
-        root: str = "/tmp/admet_dataset",
+        root: Optional[str] = None,
         transform: Optional[Callable] = None,
         pre_transform: Optional[Callable] = None,
         pre_filter: Optional[Callable] = None,
@@ -48,8 +48,9 @@ class ADMETDataset(InMemoryDataset):
         self.task_names = [tc["name"] for tc in task_configs]
         self._num_tasks = len(task_configs)
 
-        super().__init__(root, transform, pre_transform, pre_filter)
-        self.data, self.slices = torch.load(self.processed_paths[0])
+        cache_root = root or str(Path.home() / ".cache" / "admet-predictor" / "dataset")
+        super().__init__(cache_root, transform, pre_transform, pre_filter)
+        self.data, self.slices = torch.load(self.processed_paths[0], weights_only=True)
 
     @property
     def raw_file_names(self) -> list[str]:
