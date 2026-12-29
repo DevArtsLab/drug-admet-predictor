@@ -52,6 +52,7 @@ required-environments = [
 ]
 override-dependencies = [
     "rdkit==2024.9.5",
+    "huggingface-hub>=2.4.0,<3.0",
 ]
 
 [tool.uv.sources]
