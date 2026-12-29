@@ -71,7 +71,7 @@ requires-dist = [
     { name = "pytdc", specifier = "==0.4.17" },
     { name = "pytorch-lightning", specifier = "==2.4.0" },
     { name = "pyyaml", specifier = ">=6.0" },
-    { name = "rdkit", specifier = "==2024.9.5" },
+    { name = "rdkit", specifier = "==2024.9.6" },
     { name = "redis", specifier = "==5.2.0" },
     { name = "scikit-learn", specifier = "==1.5.2" },
     { name = "scipy", specifier = ">=1.11" },
