@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import AsyncIterator
@@ -20,8 +21,6 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Configuration paths (override with environment variables in production)
 # ---------------------------------------------------------------------------
-import os
-
 _MODEL_CHECKPOINT = os.environ.get("ADMET_CHECKPOINT", "")
 _DATA_CONFIG = os.environ.get(
     "ADMET_DATA_CONFIG",
@@ -84,15 +83,15 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Middleware (order matters: outer → inner)
+# Middleware: add CORSMiddleware last so it remains outermost in Starlette's chain.
+app.add_middleware(TimingMiddleware)
+app.add_middleware(RateLimitMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
-app.add_middleware(TimingMiddleware)
-app.add_middleware(RateLimitMiddleware)
 
 # Routers
 PREFIX = "/api/v1/admet"
