@@ -7,12 +7,15 @@ from pathlib import Path
 
 import pandas as pd
 
+from admet_predictor.utils.paths import resolve_within_root
+
 logger = logging.getLogger(__name__)
 
 
 def download_tdc_tasks(
     output_dir: Path,
     task_configs: list[dict],
+    workspace_root: str | Path | None = None,
 ) -> dict[str, pd.DataFrame]:
     """Download all ADMET tasks from TDC and save as parquet files.
 
@@ -22,13 +25,16 @@ def download_tdc_tasks(
         Directory to save parquet files.
     task_configs:
         List of task config dicts from admet_tasks.yaml.
+    workspace_root:
+        Boundary for local file writes; defaults to the current working directory.
 
     Returns
     -------
     Dict mapping task_name → combined DataFrame with columns:
         Drug_ID, Drug (SMILES), Y (label), split
     """
-    output_dir = Path(output_dir)
+    root = Path(workspace_root) if workspace_root is not None else Path.cwd()
+    output_dir = resolve_within_root(output_dir, root, "output directory")
     output_dir.mkdir(parents=True, exist_ok=True)
 
     results: dict[str, pd.DataFrame] = {}

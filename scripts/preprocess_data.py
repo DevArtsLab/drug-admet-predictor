@@ -18,6 +18,10 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 import pandas as pd
 import yaml
 
+from admet_predictor.utils.paths import resolve_within_root
+
+PROJECT_ROOT = Path(__file__).parent.parent.resolve()
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
@@ -45,6 +49,9 @@ def main() -> None:
         default=Path(__file__).parent.parent / "configs/data/admet_tasks.yaml",
     )
     args = parser.parse_args()
+    args.config = resolve_within_root(args.config, PROJECT_ROOT, "config")
+    args.raw_dir = resolve_within_root(args.raw_dir, PROJECT_ROOT, "raw directory")
+    args.output_dir = resolve_within_root(args.output_dir, PROJECT_ROOT, "output directory")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
 

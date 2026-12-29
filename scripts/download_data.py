@@ -19,6 +19,10 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 import yaml
 
+from admet_predictor.utils.paths import resolve_within_root
+
+PROJECT_ROOT = Path(__file__).parent.parent.resolve()
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
@@ -48,6 +52,8 @@ def main() -> None:
         help="Subset of task names to download (default: all)",
     )
     args = parser.parse_args()
+    args.config = resolve_within_root(args.config, PROJECT_ROOT, "config")
+    args.output_dir = resolve_within_root(args.output_dir, PROJECT_ROOT, "output directory")
 
     with open(args.config) as f:
         data_config = yaml.safe_load(f)
@@ -64,7 +70,11 @@ def main() -> None:
 
     from admet_predictor.data.download import download_tdc_tasks
 
-    results = download_tdc_tasks(output_dir=args.output_dir, task_configs=task_configs)
+    results = download_tdc_tasks(
+        output_dir=args.output_dir,
+        task_configs=task_configs,
+        workspace_root=PROJECT_ROOT,
+    )
 
     success = sum(1 for df in results.values() if len(df) > 0)
     logger.info("Downloaded %d/%d tasks successfully", success, len(task_configs))

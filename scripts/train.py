@@ -18,6 +18,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
+PROJECT_ROOT = Path(__file__).parent.parent.resolve()
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
@@ -60,6 +62,7 @@ def main() -> None:
         data_config_path=args.data_config,
         data_dir=args.data_dir,
         output_dir=args.output_dir,
+        workspace_root=PROJECT_ROOT,
     )
 
 

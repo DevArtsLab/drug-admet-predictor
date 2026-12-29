@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -42,10 +43,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     if _MODEL_CHECKPOINT and Path(_MODEL_CHECKPOINT).exists():
         try:
-            with open(_DATA_CONFIG) as f:
-                data_cfg = yaml.safe_load(f)
-            with open(_MODEL_CONFIG) as f:
-                model_cfg = yaml.safe_load(f)
+            data_cfg = yaml.safe_load(await asyncio.to_thread(Path(_DATA_CONFIG).read_text))
+            model_cfg = yaml.safe_load(await asyncio.to_thread(Path(_MODEL_CONFIG).read_text))
 
             from admet_predictor.inference.predictor import ADMETPredictor
 
@@ -63,10 +62,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             "Prediction endpoints will return 503."
         )
 
-    yield
-
-    app.state.predictor = None
-    logger.info("ADMET Predictor shut down.")
+    try:
+        yield
+    finally:
+        app.state.predictor = None
+        logger.info("ADMET Predictor shut down.")
 
 
 # ---------------------------------------------------------------------------

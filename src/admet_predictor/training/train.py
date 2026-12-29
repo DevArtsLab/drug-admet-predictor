@@ -14,6 +14,7 @@ from pytorch_lightning.loggers import MLFlowLogger
 from admet_predictor.data.datamodule import ADMETDataModule
 from admet_predictor.models.admet_model import ADMETModel
 from admet_predictor.training.callbacks import CalibrationCallback, GradNormCallback
+from admet_predictor.utils.paths import resolve_within_root
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +24,7 @@ def train(
     data_config_path: str,
     data_dir: str,
     output_dir: str,
+    workspace_root: str | Path | None = None,
 ) -> None:
     """Train the ADMET model.
 
@@ -36,8 +38,14 @@ def train(
         Directory containing processed parquet files.
     output_dir:
         Directory for checkpoints and logs.
+    workspace_root:
+        Boundary for config reads and local file writes; defaults to the current working directory.
     """
-    output_dir = Path(output_dir)
+    root = Path(workspace_root) if workspace_root is not None else Path.cwd()
+    config_path = resolve_within_root(config_path, root, "model config")
+    data_config_path = resolve_within_root(data_config_path, root, "data config")
+    data_dir = resolve_within_root(data_dir, root, "data directory")
+    output_dir = resolve_within_root(output_dir, root, "output directory")
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Load configs

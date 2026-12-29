@@ -187,7 +187,7 @@ class ADMETDataModule(LightningDataModule):
             for data in self._train_dataset:
                 y_val = data.y[task_idx].item()
                 mask_val = data.task_mask[task_idx].item()
-                if mask_val and not (y_val != y_val):  # has label, not NaN
+                if mask_val and not np.isnan(y_val):
                     y_all.append(y_val)
 
             if not y_all:
