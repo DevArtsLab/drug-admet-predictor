@@ -14,7 +14,7 @@ dependencies = [
     "torch-geometric==2.6.1",
     "rdkit==2024.9.5",
     "pytdc==0.4.17",
-    "transformers==4.44.2",
+    "transformers==5.25.0",
     "pytorch-lightning==2.4.0",
     "mlflow==3.18.0",
     "fastapi==0.115.4",
@@ -52,6 +52,7 @@ required-environments = [
 ]
 override-dependencies = [
     "rdkit==2024.9.5",
+    "huggingface-hub>=2.4.0,<3.0",
 ]
 
 [tool.uv.sources]
