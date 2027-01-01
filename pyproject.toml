@@ -7,17 +7,17 @@ name = "admet-predictor"
 version = "0.1.0"
 description = "Multi-task ADMET prediction for drug discovery"
 readme = "README.md"
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.11.5,<3.12"
 authors = [{ name = "ADMET Team", email = "admet@example.com" }]
 dependencies = [
-    "torch==2.4.1",
+    "torch==2.13.0",
     "torch-geometric==2.6.1",
     "rdkit==2024.9.6",
     "pytdc==0.4.17",
     "transformers==5.25.0",
-    "pytorch-lightning==2.4.0",
+    "pytorch-lightning==2.6.6",
     "mlflow==3.18.0",
-    "fastapi==0.115.4",
+    "fastapi==0.170.9",
     "uvicorn[standard]==0.32.0",
     "pydantic==2.9.2",
     "redis==5.2.0",
@@ -53,16 +53,17 @@ required-environments = [
 override-dependencies = [
     "rdkit==2024.9.5",
     "huggingface-hub>=2.4.0,<3.0",
+    "soupsieve>=4.0.0",
 ]
 
 [tool.uv.sources]
 torch = [
-    { index = "pytorch-cu121", marker = "sys_platform != 'darwin'" },
+    { index = "pytorch-cu130", marker = "sys_platform != 'darwin'" },
 ]
 
 [[tool.uv.index]]
-name = "pytorch-cu121"
-url = "https://download.pytorch.org/whl/cu121"
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
 explicit = true
 
 [tool.pytest.ini_options]
