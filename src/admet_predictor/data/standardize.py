@@ -6,8 +6,6 @@ import logging
 
 import pandas as pd
 from rdkit import Chem
-from rdkit.Chem import rdMolDescriptors
-from rdkit.Chem.MolStandardize import rdMolStandardize
 
 logger = logging.getLogger(__name__)
 
