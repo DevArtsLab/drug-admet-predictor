@@ -42,8 +42,6 @@ class ScaffoldSplitter:
             "Fractions must sum to 1"
         )
 
-        rng = np.random.default_rng(seed)
-
         # Compute Murcko scaffold for each molecule
         scaffold_to_indices: dict[str, list[int]] = defaultdict(list)
         for idx, smi in enumerate(smiles_list):
