@@ -1,1 +1,30 @@
+# project data
 data/*.tab
+
+# macOS
+.DS_Store
+._*
+
+# local-only overrides (never commit)
+*.local.*
+
+# secrets / env
+*.env*
+!*.env.example
+*.pem
+*.key
+
+# python
+.venv/
+__pycache__/
+*.pyc
+*.py[cod]
+*.egg-info/
+dist/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# agent runtime dirs (write-boundary rule)
+notes/
+transcripts/
